@@ -5,6 +5,13 @@
 #include <time.h>
 #include <vector>
 
+struct Day 
+{
+	int hour {};
+	int min {};
+	int sec {};
+};
+
 std::vector<Texture2D> load()
 {
 	Texture2D zero { LoadTexture("./Numbers/0.png") };
@@ -32,6 +39,34 @@ std::vector<Texture2D> load()
 	};
 }
 
+
+void drawClock(const std::vector<Texture2D>& numbers, const Day& day)
+{
+	Texture2D hour_first {};
+	Texture2D hour_second {};
+
+	Texture2D min_first {};
+	Texture2D min_second {};
+
+	Texture2D sec_first {};
+	Texture2D sec_second {};
+
+
+
+	DrawTextureEx(hour_first, {100, 100}, 0, 0.3, WHITE);
+	DrawTextureEx(hour_second, {120, 100}, 0, 0.3, WHITE);
+
+	DrawText(":", 140, 100, 100, WHITE);
+
+	DrawTextureEx(min_first, {150, 100}, 0, 0.3, WHITE);
+	DrawTextureEx(min_second, {170, 100}, 0, 0.3, WHITE);
+
+	DrawText(":", 180, 100, 100, WHITE);
+
+	DrawTextureEx(sec_first, {200, 100}, 0, 0.3, WHITE);
+	DrawTextureEx(sec_second, {220, 100}, 0, 0.3, WHITE);
+}
+
 int main()
 {
 	InitWindow(1600, 1000, "SystemClock");
@@ -49,12 +84,11 @@ int main()
 		time_t now = time(NULL);
     	struct tm *local = localtime(&now);
 
-		int hour { local->tm_hour };
-		int minute { local->tm_min };
-		int second { local->tm_sec };
+		Day day {local->tm_hour, local->tm_min, local->tm_sec};
 
-		std::cout << hour << " " << minute << " " << second << std::endl;
+		std::cout << day.hour << " " << day.min << " " << day.sec << std::endl;
 
+		drawClock(nums, day);
 
 		EndDrawing();
 	}
