@@ -41,8 +41,9 @@ std::vector<Texture2D> load()
 void drawClock(const std::vector<Texture2D>& numbers, const Day& day)
 {
     constexpr float scale = 0.10f;
-    constexpr float startX = 600.0f;
-    constexpr float y = 600.0f;
+    constexpr float startX = 750.0f;
+    constexpr float gap = 100.0f;
+    constexpr float y = 650.0f;
     constexpr int colonSize = 100;
 
     float x = startX;
@@ -59,13 +60,14 @@ void drawClock(const std::vector<Texture2D>& numbers, const Day& day)
             WHITE
         );
 
-        x += texture.width * scale;
+        x += texture.width * (0.05f);
     };
 
     auto drawNumber = [&](int value)
     {
         drawDigit(value / 10);
         drawDigit(value % 10);
+        x += gap; 
     };
 
     auto drawColon = [&]()
