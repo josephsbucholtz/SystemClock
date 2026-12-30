@@ -39,34 +39,52 @@ std::vector<Texture2D> load()
 	};
 }
 
-
 void drawClock(const std::vector<Texture2D>& numbers, const Day& day)
 {
-	Texture2D hour_first {};
-	Texture2D hour_second {};
+    constexpr float scale = 0.10f;
+    constexpr float startX = 100.0f;
+    constexpr float y = 100.0f;
+    constexpr int colonSize = 100;
 
-	Texture2D min_first {};
-	Texture2D min_second {};
+    float x = startX;
 
-	Texture2D sec_first {};
-	Texture2D sec_second {};
+    auto drawDigit = [&](int digit)
+    {
+        const Texture2D& texture = numbers.at(digit);
 
+        DrawTextureEx(
+            texture,
+            { x, y },
+            0.0f,
+            scale,
+            WHITE
+        );
 
+        x += texture.width * scale;
+    };
 
-	DrawTextureEx(hour_first, {100, 100}, 0, 0.3, WHITE);
-	DrawTextureEx(hour_second, {120, 100}, 0, 0.3, WHITE);
+    auto drawNumber = [&](int value)
+    {
+        drawDigit(value / 10);
+        drawDigit(value % 10);
+    };
 
-	DrawText(":", 140, 100, 100, WHITE);
+    auto drawColon = [&]()
+    {
+        DrawText(":", static_cast<int>(x), static_cast<int>(y) + 40,
+                 colonSize, WHITE);
 
-	DrawTextureEx(min_first, {150, 100}, 0, 0.3, WHITE);
-	DrawTextureEx(min_second, {170, 100}, 0, 0.3, WHITE);
+        x += MeasureText(":", colonSize);
+    };
 
-	DrawText(":", 180, 100, 100, WHITE);
+    drawNumber(day.hour);
+    drawColon();
 
-	DrawTextureEx(sec_first, {200, 100}, 0, 0.3, WHITE);
-	DrawTextureEx(sec_second, {220, 100}, 0, 0.3, WHITE);
+    drawNumber(day.min);
+    drawColon();
+
+    drawNumber(day.sec);
 }
-
 int main()
 {
 	InitWindow(1600, 1000, "SystemClock");
