@@ -1,15 +1,14 @@
 #include <ctime>
 #include <raylib.h>
 
-#include <iostream>
 #include <time.h>
 #include <vector>
 
 struct Day 
 {
-	int hour {};
-	int min {};
-	int sec {};
+  int hour{};
+  int min{};
+  int sec{};
 };
 
 std::vector<Texture2D> load()
@@ -42,8 +41,8 @@ std::vector<Texture2D> load()
 void drawClock(const std::vector<Texture2D>& numbers, const Day& day)
 {
     constexpr float scale = 0.10f;
-    constexpr float startX = 100.0f;
-    constexpr float y = 100.0f;
+    constexpr float startX = 600.0f;
+    constexpr float y = 600.0f;
     constexpr int colonSize = 100;
 
     float x = startX;
@@ -71,7 +70,7 @@ void drawClock(const std::vector<Texture2D>& numbers, const Day& day)
 
     auto drawColon = [&]()
     {
-        DrawText(":", static_cast<int>(x), static_cast<int>(y) + 40,
+        DrawText(":", static_cast<int>(x), static_cast<int>(y) + 35,
                  colonSize, WHITE);
 
         x += MeasureText(":", colonSize);
@@ -87,8 +86,10 @@ void drawClock(const std::vector<Texture2D>& numbers, const Day& day)
 }
 int main()
 {
-	InitWindow(1600, 1000, "SystemClock");
-
+	SetConfigFlags(FLAG_WINDOW_MAXIMIZED | FLAG_WINDOW_RESIZABLE);
+    
+    InitWindow(1, 1, "System Clock");
+    
 	SetTargetFPS(60);
 
 	std::vector<Texture2D> nums { load() };
@@ -103,8 +104,6 @@ int main()
     	struct tm *local = localtime(&now);
 
 		Day day {local->tm_hour, local->tm_min, local->tm_sec};
-
-		std::cout << day.hour << " " << day.min << " " << day.sec << std::endl;
 
 		drawClock(nums, day);
 
