@@ -24,18 +24,7 @@ std::vector<Texture2D> load()
 	Texture2D eight { LoadTexture("./Numbers/8.png") };
 	Texture2D nine { LoadTexture("./Numbers/9.png") };
 
-	return {
-		zero,
-		one,
-		two, 
-		three, 
-		four, 
-		five,
-		six, 
-		seven, 
-		eight, 
-		nine,
-	};
+	return { zero, one, two, three, four, five, six, seven, eight, nine, };
 }
 
 void drawClock(const std::vector<Texture2D>& numbers, const Day& day)
